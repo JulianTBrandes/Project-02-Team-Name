@@ -1,31 +1,92 @@
 ---
-title: "Proposal title"
-subtitle: "Proposal"
+title: "Educational Attainment Among Young People in English Towns"
+subtitle: "Investigating the Geographic and Socioeconomic Factors Associated with Educational Outcomes of Young People in English Towns"
+author: "Julian Brandes, Claire Chen, Andrew King, Yashaswin Krishnan"
 format: html
 editor: visual
 ---
 
+## Introduction 
+The reason our team selected the dataset, “Educational Attainment of Young People in English Towns,” is because we are interested in exploring the differences in educational achievement and the factors that may contribute to these variations. This information would allow us to gain valuable insight into educational inequalities and the opportunities available to young people in different communities. This dataset also provides us with a range of variables that allow us to identify relationships between geographic location and socioeconomic factors. Additionally, this dataset is particularly relevant to the tools and concepts we learned in previous lectures on geospatial data.
+
 ```{r}
 #| label: load-pkgs
 #| message: false
+#| echo: false
 library(tidyverse)
+library(knitr)
 ```
-
-## Dataset
 
 ```{r}
 #| label: load-dataset
 #| message: false
+
+english_education <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2024/2024-01-23/english_education.csv')
+
+variable_descriptions <- readr::read_csv("data/variable_descriptions.csv") |>
+  select(variable, description)
+
 ```
 
-A brief description of your dataset including its provenance, dimensions, etc. as well as the reason why you chose this dataset.
+## Dataset
 
-Make sure to load the data and use inline code for some of this information.
+| Attribute | Description |
+|---|---|
+| **Dataset Name** | Educational Attainment in English Towns |
+| **TidyTuesday Source** | [GitHub](https://github.com/rfordatascience/tidytuesday/blob/main/data/2024/2024-01-23/readme.md) |
+| **Original Source** | [Office for National Statistics](https://www.ons.gov.uk/peoplepopulationandcommunity/educationandchildcare/datasets/educationalattainmentofyoungpeopleinenglishtownsdata) |
+
+```{r}
+#| label: dataset_summary
+#| message: false
+
+tibble(
+  Metric = c("Number of Rows", "Number of Columns"),
+  Value = c(nrow(english_education), ncol(english_education))
+) |>
+  knitr::kable(caption="The dataset has the following dimensions:",col.names = NULL)
+```
+
+```{r}
+variable_summary <- tibble(
+  Variable = names(english_education),
+  Type = sapply(english_education, \(x) class(x)[1]),
+  Missing = sapply(english_education, \(x) sum(is.na(x))),
+  Missing_Percent = sapply(english_education, \(x) mean(is.na(x)) * 100),
+  Unique = sapply(english_education, \(x) n_distinct(x, na.rm = TRUE)),
+) |>
+  mutate(
+    Missing_Percent = round(Missing_Percent, 2)
+  ) |>
+  left_join(variable_descriptions, by = c("Variable" = "variable")) |>
+  relocate(description, .after = Variable)
+
+variable_summary |>
+  kable()
+```
+
+
+### Dataset Details:
+
+
 
 ## Questions
 
 The two questions you want to answer.
 
+### Question 1
+
+### Question 2
+
 ## Analysis plan
 
--   A plan for answering each of the questions including the variables involved, variables to be created (if any), external data to be merged in (if any).
+- A plan for answering each of the questions including the variables involved, variables to be created (if any), external data to be merged in (if any).
+
+### Introduction Question 1
+### Approach Q1
+### Introduction Question 2
+### Approach Q2
+
+## Discussion
+
+### References
