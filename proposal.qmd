@@ -75,6 +75,7 @@ variable_summary |>
 The two questions you want to answer.
 
 ### Question 1
+Among towns with similar levels of income deprivation, how much do educational outcomes and post-16 pathways still vary, and which town characteristics (size, coastal status, job density, university presence, region) distinguish the towns that outperform from those that underperform?
 
 ### Question 2
 
@@ -83,7 +84,12 @@ The two questions you want to answer.
 - A plan for answering each of the questions including the variables involved, variables to be created (if any), external data to be merged in (if any).
 
 ### Introduction Question 1
+
+Where people grow up is usually a very prominent indicator in how far they will go in education. To address this, we plan to use visualizations that compare the spread of outcomes within deprivation groups, identify towns that do better or worse than their deprivation level would suggest, compare the characteristics of those towns, and show what young people in each group are doing at age 19. Since the data are town level aggregates, we expect our findings to describe patterns across towns rather than the experiences of individuals. This builds off the question that was already answered by the Office of Statistics, shifting the focus from average differences between towns to the variation within them. 
+
 ### Approach Q1
+
+Briefly reporduce the results of the Office of Statistics and then extend to answer our own question. We must define overperformance and underperformance. To do this we can fit a simple model education_score on income_flag and then calculate each towns residual. Towns with a larger and positive residual do better than their deprivation level predicts, and large negative ones do worse. To do this we can fit a linear model in R. We also will need to compare characteristics. A heatmap can show how over and underperformers differ on things like coastal_detailed, job_density_flag, and university_flag. A comparison of age-19 activity for overperformers, underperformers and typical perfomers will give insights to post-16 pathways. THe limitaions is that this will be data that is for one cohort, so it can be diffuclt to find causes, another limitation is that the data is also town-level aggregates so it can not say anything about individuals.
 ### Introduction Question 2
 ### Approach Q2
 
