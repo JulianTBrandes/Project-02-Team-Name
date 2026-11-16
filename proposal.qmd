@@ -1,12 +1,13 @@
 ---
 title: "Educational Attainment Among Young People in English Towns"
 subtitle: "Investigating the Geographic and Socioeconomic Factors Associated with Educational Outcomes of Young People in English Towns"
-author: "Julian Brandes, Claire Chen, Andrew King, Yashaswin Krishnan"
+author: "Julian Brandes, Claire Chen, Andrew King"
 format: html
 editor: visual
 ---
 
-## Introduction 
+## Introduction
+
 The reason our team selected the dataset, “Educational Attainment of Young People in English Towns,” is because we are interested in exploring the differences in educational achievement and the factors that may contribute to these variations. This information would allow us to gain valuable insight into educational inequalities and the opportunities available to young people in different communities. This dataset also provides us with a range of variables that allow us to identify relationships between geographic location and socioeconomic factors. Additionally, this dataset is particularly relevant to the tools and concepts we learned in previous lectures on geospatial data.
 
 ```{r}
@@ -31,7 +32,7 @@ variable_descriptions <- readr::read_csv("data/variable_descriptions.csv") |>
 ## Dataset
 
 | Attribute | Description |
-|---|---|
+|------------------------------------|------------------------------------|
 | **Dataset Name** | Educational Attainment in English Towns |
 | **TidyTuesday Source** | [GitHub](https://github.com/rfordatascience/tidytuesday/blob/main/data/2024/2024-01-23/readme.md) |
 | **Original Source** | [Office for National Statistics](https://www.ons.gov.uk/peoplepopulationandcommunity/educationandchildcare/datasets/educationalattainmentofyoungpeopleinenglishtownsdata) |
@@ -65,19 +66,19 @@ variable_summary |>
   kable()
 ```
 
-
 ### Dataset Details:
-
-
 
 ## Questions
 
 The two questions you want to answer.
 
 ### Question 1
+
 Among towns with similar levels of income deprivation, how much do educational outcomes and post-16 pathways still vary, and which town characteristics (size, coastal status, job density, university presence, region) distinguish the towns that outperform from those that underperform?
 
 ### Question 2
+
+To what extent are different town characteristics associated with variation in educational attainment, after accounting for income deprivation?
 
 ## Analysis plan
 
@@ -85,14 +86,24 @@ Among towns with similar levels of income deprivation, how much do educational o
 
 ### Introduction Question 1
 
-Where people grow up is usually a very prominent indicator in how far they will go in education. To address this, we plan to use visualizations that compare the spread of outcomes within deprivation groups, identify towns that do better or worse than their deprivation level would suggest, compare the characteristics of those towns, and show what young people in each group are doing at age 19. Since the data are town level aggregates, we expect our findings to describe patterns across towns rather than the experiences of individuals. This builds off the question that was already answered by the Office of Statistics, shifting the focus from average differences between towns to the variation within them. 
+Where people grow up is usually a very prominent indicator in how far they will go in education. To address this, we plan to use visualizations that compare the spread of outcomes within deprivation groups, identify towns that do better or worse than their deprivation level would suggest, compare the characteristics of those towns, and show what young people in each group are doing at age 19. Since the data are town level aggregates, we expect our findings to describe patterns across towns rather than the experiences of individuals. This builds off the question that was already answered by the Office of Statistics, shifting the focus from average differences between towns to the variation within them.
 
 ### Approach Q1
 
 Briefly reporduce the results of the Office of Statistics and then extend to answer our own question. We must define overperformance and underperformance. To do this we can fit a simple model education_score on income_flag and then calculate each towns residual. Towns with a larger and positive residual do better than their deprivation level predicts, and large negative ones do worse. To do this we can fit a linear model in R. We also will need to compare characteristics. A heatmap can show how over and underperformers differ on things like coastal_detailed, job_density_flag, and university_flag. A comparison of age-19 activity for overperformers, underperformers and typical perfomers will give insights to post-16 pathways. THe limitaions is that this will be data that is for one cohort, so it can be diffuclt to find causes, another limitation is that the data is also town-level aggregates so it can not say anything about individuals.
+
 ### Introduction Question 2
+
+Educational attainment may be influenced by more than income deprivation alone. Towns differ in population size, regional location, coastal status, employment patterns, university presence, and adult residents' educational backgrounds. To explore how these characteristics are associated with educational outcomes, we plan to examine their relationships with education scores while accounting for income deprivation. Like Question 1, this analysis uses town-level aggregates from a single student cohort. Therefore, our findings will describe associations across towns rather than individual experiences and cannot establish causal relationships.
+
 ### Approach Q2
 
+We will use multiple linear regression in R, with education_score as the dependent variable and income_flag, size_flag, rgn11nm, coastal, job_density_flag, university_flag, and level4qual_residents35_64_2011 as independent variables. Income deprivation will be included as a control variable, and categorical variables will be treated as factors. We will examine regression coefficients and confidence intervals to identify the direction and strength of associations, and use adjusted R-squared to evaluate the model's explanatory power. A coefficient plot can visualize the results. We will also consider using a generalized additive model (GAM), replacing size_flag with population_2011 as a smooth predictor to explore potential nonlinear relationships between population size and educational attainment.
+
 ## Discussion
+
+For Q1, We expect to find variations in educational outcomes among towns with similar levels of income deprivation, with overperforming and underperforming towns potentially showing differences in their characteristics and post-16 pathways. For Q2, we expect that other town characteristics may provide additional explanatory power beyond income deprivation, although not all variables may show significant associations. Through this project, we hope to better understand how differences in town characteristics are related to educational attainment.
+
+Potential challenges include missing data, multicollinearity among town characteristics, and the possibility that some regression assumptions may not be met. The use of town-level aggregates from a single student cohort also limits our ability to draw causal conclusions or generalize findings to individual students or other cohorts.
 
 ### References
