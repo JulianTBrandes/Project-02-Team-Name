@@ -1,0 +1,31 @@
+income_flag,town11nm,rgn11nm,size_flag,coastal_detailed,score22,predicted,residual,performance
+Lower deprivation towns,Northwood BUASD,East of England,Small Towns,Smaller non-coastal town,5.142857142857143,3.7709366960319204,1.3719204468252229,Overperformer
+Lower deprivation towns,Harpenden BUA,East of England,Medium Towns,Large non-coastal town,4.754237288135593,3.7709366960319204,0.983300592103673,Overperformer
+Lower deprivation towns,Redbourn BUA,East of England,Small Towns,Smaller non-coastal town,4.696428571428571,3.7709366960319204,0.9254918753966508,Overperformer
+Lower deprivation towns,East Horsley BUA,South East,Small Towns,Smaller non-coastal town,4.685714285714286,3.7709366960319204,0.9147775896823656,Overperformer
+Lower deprivation towns,Burley in Wharfedale BUASD,Yorkshire and The Humber,Small Towns,Smaller non-coastal town,4.682352941176471,3.7709366960319204,0.9114162451445504,Overperformer
+Lower deprivation towns,Bordon BUASD,South East,Small Towns,Smaller non-coastal town,3.0638297872340425,3.7709366960319204,-0.7071069087978779,Underperformer
+Lower deprivation towns,Newmarket BUA,East of England,Medium Towns,Large non-coastal town,3.031847133757962,3.7709366960319204,-0.7390895622739584,Underperformer
+Lower deprivation towns,Tidworth BUA,South West,Small Towns,Smaller non-coastal town,2.9885057471264367,3.7709366960319204,-0.7824309489054837,Underperformer
+Lower deprivation towns,Bulford Camp BUA,South West,Small Towns,Smaller non-coastal town,2.988235294117647,3.7709366960319204,-0.7827014019142733,Underperformer
+Lower deprivation towns,Cullompton BUASD,South West,Small Towns,Smaller non-coastal town,2.8450704225352115,3.7709366960319204,-0.9258662734967089,Underperformer
+Mid deprivation towns,Meltham BUA,Yorkshire and The Humber,Small Towns,Smaller non-coastal town,4.123711340206185,3.4413098223586824,0.6824015178475027,Overperformer
+Mid deprivation towns,Fulwood BUASD,North West,Medium Towns,Large non-coastal town,4.079800498753118,3.4413098223586824,0.6384906763944351,Overperformer
+Mid deprivation towns,Lytham St Anne's BUASD,North West,Medium Towns,Large seaside town,4.067988668555241,3.4413098223586824,0.6266788461965587,Overperformer
+Mid deprivation towns,Pickering BUASD,Yorkshire and The Humber,Small Towns,Smaller non-coastal town,4.055555555555555,3.4413098223586824,0.6142457331968729,Overperformer
+Mid deprivation towns,Barnard Castle BUA,North East,Small Towns,Smaller non-coastal town,4.015873015873016,3.4413098223586824,0.5745631935143334,Overperformer
+Mid deprivation towns,Watton BUASD,East of England,Small Towns,Smaller non-coastal town,2.893617021276596,3.4413098223586824,-0.5476928010820865,Underperformer
+Mid deprivation towns,Dartmouth BUASD,South West,Small Towns,Smaller seaside town,2.880952380952381,3.4413098223586824,-0.5603574414063015,Underperformer
+Mid deprivation towns,Radstock BUASD,South West,Small Towns,Smaller non-coastal town,2.8615384615384616,3.4413098223586824,-0.5797713608202208,Underperformer
+Mid deprivation towns,Hoo St Werburgh BUA,South East,Small Towns,Smaller non-coastal town,2.860215053763441,3.4413098223586824,-0.5810947685952415,Underperformer
+Mid deprivation towns,Bursledon BUASD,South East,Small Towns,Smaller non-coastal town,2.828125,3.4413098223586824,-0.6131848223586824,Underperformer
+Higher deprivation towns,Horncastle BUA,East Midlands,Small Towns,Smaller non-coastal town,3.958904109589041,3.290286450069232,0.6686176595198087,Overperformer
+Higher deprivation towns,Stourbridge BUASD,West Midlands,Medium Towns,Large non-coastal town,3.895627644569817,3.290286450069232,0.6053411945005845,Overperformer
+Higher deprivation towns,Dodworth BUASD,Yorkshire and The Humber,Small Towns,Smaller non-coastal town,3.859154929577465,3.290286450069232,0.5688684795082327,Overperformer
+Higher deprivation towns,Mossley BUASD,North West,Small Towns,Smaller non-coastal town,3.830188679245283,3.290286450069232,0.5399022291760506,Overperformer
+Higher deprivation towns,Slough BUASD,South East,Large Towns,Large non-coastal town,3.823497854077253,3.290286450069232,0.5332114040080208,Overperformer
+Higher deprivation towns,Leiston BUASD,East of England,Small Towns,Smaller other coastal town,2.6857142857142855,3.290286450069232,-0.6045721643549468,Underperformer
+Higher deprivation towns,Coleford BUASD,South West,Small Towns,Smaller non-coastal town,2.6785714285714284,3.290286450069232,-0.6117150214978039,Underperformer
+Higher deprivation towns,Sheerness BUA,South East,Small Towns,Smaller seaside town,2.675,3.290286450069232,-0.6152864500692324,Underperformer
+Higher deprivation towns,Thurcroft BUA,Yorkshire and The Humber,Small Towns,Smaller non-coastal town,2.661290322580645,3.290286450069232,-0.6289961274885872,Underperformer
+Higher deprivation towns,New Ollerton BUA,East Midlands,Small Towns,Smaller non-coastal town,2.5669291338582676,3.290286450069232,-0.7233573162109647,Underperformer
