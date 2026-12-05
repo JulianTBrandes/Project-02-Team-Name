@@ -12,19 +12,49 @@ summary(model)
 
 model_coefficients <- tidy(model, conf.int = TRUE) |>
   filter(term != "(Intercept)") |>
-  mutate(significance = case_when(
-    p.value < 0.05  ~ "Significant",
-    TRUE ~ "Not Significant"
-  ))
+  mutate(
+    term = term |>
+      str_replace("^income_flag", "Income - ") |>
+      str_replace("^size_flag", "Population size - ") |>
+      str_replace("^job_density_flag", "Job density - ") |>
+      str_replace("^university_flag", "University access - ") |>
+      str_replace("^level4qual_residents35_64_2011", "Level 4+ qualifications (ages 35–64) - ") |>
+      str_replace("^ttwa_classification", "TTWA classification - "),
+    significance = case_when(
+      p.value < 0.05 ~ "Significant",
+      TRUE ~ "Not Significant"
+    )
+  )
 
-ggplot(model_coefficients, aes(x=estimate,y=reorder(term,estimate))) + 
-  geom_pointrange(aes(xmin = conf.low,xmax=conf.high, color = significance)) +
-  scale_color_manual(values = c("#0072B2", "#E69F00")) +
-  geom_vline(xintercept = 0, linetype = "dashed",color="red") + 
-  theme_grey()
+regression_plot <- ggplot(model_coefficients,
+       aes(x = estimate, y = reorder(term, estimate))) +
+  geom_pointrange(
+    aes(xmin = conf.low, xmax = conf.high, color = significance)
+  ) +
+  scale_color_manual(values = c(
+    "Significant" = "#0072B2",
+    "Not Significant" = "#E69F00"
+  )) +
+  geom_vline(xintercept = 0, linetype = "dashed", color = "red") +
+  labs(
+    x = "Regression coefficient",
+    y = NULL,
+    color = "Significance"
+  ) +
+  theme_minimal()
 
+regression_plot
 model_coefficients
 
+ggsave(
+  "figures/q2_regression_coefficients.png",
+  plot = regression_plot,
+  width = 8,
+  height = 6,
+  dpi = 300
+)
+
+model_coefficients
 
 #Income
 ggplot(english_education,
@@ -99,32 +129,33 @@ ggplot(english_education,
   )
 
 cramerV <- function(x, y) {
+  #Receives two categorical columns 
   
-  # Create contingency table
+  # Creates contingency table (Shows the permutation from the original df)
   tab <- table(x, y)
   
-  # Calculate chi-squared statistic
-  chi <- suppressWarnings(chisq.test(tab, correct = FALSE)$statistic)
+  # Calculates chi-squared statistic
+  chi <- chisq.test(tab, correct = FALSE)
   
-  # Number of observations
+  # Calculates number of observations
   n <- sum(tab)
   
-  # Calculate Cramér's V
-  v <- sqrt(chi / (n * min(nrow(tab) - 1, ncol(tab) - 1)))
+  # Calculates Cramér's V
+  v <- sqrt(chi$statistic / (n * min(nrow(tab) - 1, ncol(tab) - 1)))
   
   return(as.numeric(v))
 }
 
 cramer_mat <- function(data) {
   
-  # Initialise matrix
+  # Initializes matrix
   vars <- colnames(data)
   n <- length(vars)
   
   mat <- matrix(NA, nrow = n, ncol = n,
                 dimnames = list(vars, vars))
   
-  # Calculate pairwise Cramér's V
+  # Calculates pairwise Cramér's V
   for (i in seq_len(n)) {
     for (j in seq_len(n)) {
       
@@ -151,7 +182,22 @@ categorical_vars <- english_education |>
 
 cramer_matrix <- cramer_mat(categorical_vars)
 
-ggcorrplot(
+# Define descriptive labels
+variable_labels <- c(
+  income_flag = "Income",
+  size_flag = "Town size",
+  job_density_flag = "Job density",
+  university_flag = "University in Town?",
+  level4qual_residents35_64_2011 = "Level 4+ qualifications (ages 35–64)",
+  ttwa_classification = "TTWA classification"
+)
+
+# Rename matrix dimensions
+colnames(cramer_matrix) <- variable_labels[colnames(cramer_matrix)]
+rownames(cramer_matrix) <- variable_labels[rownames(cramer_matrix)]
+
+# Plot
+cramer_plot <- ggcorrplot(
   cramer_matrix,
   type = "lower",
   lab = TRUE,
@@ -163,3 +209,13 @@ ggcorrplot(
     limits = c(0, 1),
     name = "Cramér's V"
   )
+
+cramer_plot
+
+ggsave(
+  "figures/q2_cramers_matrix.png",
+  plot = cramer_plot,
+  width = 8,
+  height = 6,
+  dpi = 300
+)
