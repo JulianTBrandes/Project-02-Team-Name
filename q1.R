@@ -9,11 +9,11 @@ dir.create("figures", showWarnings = FALSE)
 
 #Prepare towns
 
-towns <- english_education |>
+towns <- english_education %>%
   filter(income_flag %in% c("Lower deprivation towns",
                             "Mid deprivation towns",
                             "Higher deprivation towns"),
-         !is.na(highest_level_qualification_achieved_b_age_22_average_score)) |>
+         !is.na(highest_level_qualification_achieved_b_age_22_average_score)) %>%
   mutate(
     income_flag = factor(income_flag,
                          levels = c("Lower deprivation towns",
@@ -35,7 +35,7 @@ cat(sprintf("\nIncome group explains %.1f%% of the variation in age-22 scores;\n
 
 resid_sd <- sd(residuals(fit))
 
-towns <- towns |>
+towns <- towns %>%
   mutate(
     predicted = fitted(fit),
     residual  = residuals(fit),
@@ -53,8 +53,8 @@ perf_cols <- c(Underperformer = "#C0392B", Typical = "grey70", Overperformer = "
 
 # How much outcomes vary within income groups
 
-spread_table <- towns |>
-  group_by(income_flag) |>
+spread_table <- towns %>%
+  group_by(income_flag) %>%
   summarise(
     n_towns  = n(),
     mean     = mean(score22),
@@ -68,7 +68,6 @@ spread_table <- towns |>
     .groups = "drop"
   )
 print(spread_table, width = Inf)
-write_csv(spread_table, "figures/q1_spread_by_income.csv")
 
 # Overlap: share of higher-deprivation towns scoring above the
 # lower-deprivation median
@@ -94,7 +93,6 @@ p1 <- ggplot(towns, aes(x = income_flag, y = score22)) +
   ) +
   theme_minimal(base_size = 12) +
   theme(legend.position = "top", panel.grid.major.x = element_blank())
-ggsave("figures/q1_fig1_spread_within_income.png", p1, width = 10, height = 6.5, dpi = 300, bg = "white")
 p1
 
 # Figure 2: residual distribution (who over/under-performs)
@@ -110,65 +108,93 @@ p2 <- ggplot(towns, aes(x = residual, fill = performance)) +
   ) +
   theme_minimal(base_size = 12) +
   theme(legend.position = "top")
-ggsave("figures/q1_fig2_residuals.png", p2, width = 9, height = 8, dpi = 300, bg = "white")
 p2
 
 # Which characteristics distinguish over and underperformers
-char_long <- towns |>
+char_long <- towns %>%
   transmute(
     performance,
     `Town size`            = as.character(size_flag),
     `Coastal status`       = coastal_detailed,
     `Travel-to-work area`  = ttwa_classification,
     `Region`               = rgn11nm
-  ) |>
-  pivot_longer(-performance, names_to = "characteristic", values_to = "category") |>
+  ) %>%
+  pivot_longer(-performance, names_to = "characteristic", values_to = "category") %>%
   filter(!is.na(category))
 
 # Share of each performance group falling in each category
-char_share <- char_long |>
-  count(characteristic, performance, category) |>
-  group_by(characteristic, performance) |>
-  mutate(share = n / sum(n)) |>
-  ungroup() |>
+char_share <- char_long %>%
+  count(characteristic, performance, category) %>%
+  group_by(characteristic, performance) %>%
+  mutate(share = n / sum(n)) %>%
+  ungroup() %>%
   complete(nesting(characteristic, category), performance,
            fill = list(n = 0, share = 0))
 
 # Compare each group's share with the share among ALL towns
-overall_share <- char_long |>
-  count(characteristic, category) |>
-  group_by(characteristic) |>
-  mutate(overall = n / sum(n)) |>
-  ungroup() |>
+overall_share <- char_long %>%
+  count(characteristic, category) %>%
+  group_by(characteristic) %>%
+  mutate(overall = n / sum(n)) %>%
+  ungroup() %>%
   select(-n)
 
-char_share <- char_share |>
-  left_join(overall_share, by = c("characteristic", "category")) |>
+char_share <- char_share %>%
+  left_join(overall_share, by = c("characteristic", "category")) %>%
   mutate(diff_pp = 100 * (share - overall),
          characteristic = factor(characteristic,
                                  levels = c("Town size", "Coastal status",
                                             "Travel-to-work area", "Region")))
-write_csv(char_share, "figures/q1_characteristics_by_performance.csv")
+
 
 # Figure 3: heatmap. Fill = percentage-point difference from all towns;
 # label = % of the performance group in that category.
+p3 <- ggplot(rates_plot, aes(x = x, y = label, fill = outcome)) +
+  geom_col(width = 0.7) +
+  geom_vline(xintercept = 0, colour = "grey30") +
+  geom_vline(xintercept = c(-overall_under, overall_over),
+             linetype = "dashed", colour = "grey40") +
+  geom_text(aes(label = percent(rate, accuracy = 1),
+                hjust = ifelse(outcome == "Underperform", 1.15, -0.15)),
+            size = 3.2) +
+  facet_grid(characteristic ~ ., scales = "free_y", space = "free_y", switch = "y") +
+  scale_x_continuous(labels = \(v) percent(abs(v), accuracy = 1),
+                     limits = c(-0.42, 0.42), breaks = seq(-0.4, 0.4, 0.1)) +
+  scale_fill_manual(values = c(Underperform = "#C0392B", Overperform = "#2471A3"),
+                    labels = c("% that underperform", "% that overperform"),
+                    name = NULL) +
+  labs(
+    title = "Which kinds of towns are most likely to beat, or fall short of, their income level?",
+    subtitle = paste0(
+      "For each type of town: the share that score well below (left) or well above (right) what their income level predicts.\n",
+      "Dashed lines = the average across all towns (about 15% each way). Number of towns in brackets."),
+    x = NULL, y = NULL
+  ) +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "top",
+        strip.placement = "outside",
+        strip.text.y.left = element_text(angle = 0, face = "bold", hjust = 1),
+        panel.grid.major.y = element_blank(),
+        panel.grid.minor = element_blank(),
+        plot.title.position = "plot")
+p3
     
 
 # Chi-squared tests: is each characteristic associated with performance group?
-chi_results <- char_long |>
-  group_by(characteristic) |>
+chi_results <- char_long %>%
+  group_by(characteristic) %>%
   summarise(
     test = list(suppressWarnings(chisq.test(table(category, performance),
                                             simulate.p.value = TRUE, B = 5000))),
     .groups = "drop"
-  ) |>
+  ) %>%
   mutate(statistic = map_dbl(test, "statistic"),
          p_value   = map_dbl(test, "p.value"),
          cramers_v = map2_dbl(test, characteristic, \(t, ch) {
            tab <- t$observed
            sqrt(t$statistic / (sum(tab) * (min(dim(tab)) - 1)))
-         })) |>
-  select(-test) |>
+         })) %>%
+  select(-test) %>%
   arrange(desc(cramers_v))
 cat("\nAssociation between each characteristic and performance group:\n")
 print(chi_results)
@@ -183,24 +209,24 @@ cat(sprintf("Geographic characteristics explain %.1f%% of the residual variation
 
 # What are young people doing at 22 (and 19)?
 # Highest qualification by age 22 (the dataset's age-22 measures)
-qual22 <- towns |>
+qual22 <- towns %>%
   select(performance,
          `Below level 1`   = highest_level_qualification_achieved_by_age_22_less_than_level_1,
          `Level 1-2`       = highest_level_qualification_achieved_by_age_22_level_1_to_level_2,
          `Level 3-5`       = highest_level_qualification_achieved_by_age_22_level_3_to_level_5,
-         `Level 6+ (degree)` = highest_level_qualification_achieved_by_age_22_level_6_or_above) |>
-  pivot_longer(-performance, names_to = "qualification", values_to = "pct") |>
-  group_by(performance, qualification) |>
-  summarise(mean_pct = mean(pct, na.rm = TRUE), .groups = "drop") |>
+         `Level 6+ (degree)` = highest_level_qualification_achieved_by_age_22_level_6_or_above) %>%
+  pivot_longer(-performance, names_to = "qualification", values_to = "pct") %>%
+  group_by(performance, qualification) %>%
+  summarise(mean_pct = mean(pct, na.rm = TRUE), .groups = "drop") %>%
   # small cells are suppressed (NA) in some towns, so the four averages do not
   # sum to exactly 100; rescale so each bar is a full distribution
-  group_by(performance) |>
-  mutate(mean_pct = 100 * mean_pct / sum(mean_pct)) |>
-  ungroup() |>
+  group_by(performance) %>%
+  mutate(mean_pct = 100 * mean_pct / sum(mean_pct)) %>%
+  ungroup() %>%
   mutate(qualification = factor(qualification,
                                 levels = c("Below level 1", "Level 1-2",
                                            "Level 3-5", "Level 6+ (degree)")))
-print(qual22 |> pivot_wider(names_from = qualification, values_from = mean_pct))
+print(qual22 %>% pivot_wider(names_from = qualification, values_from = mean_pct))
 
 p4 <- ggplot(qual22, aes(x = performance, y = mean_pct, fill = qualification)) +
   geom_col(width = 0.65) +
@@ -213,19 +239,19 @@ p4 <- ggplot(qual22, aes(x = performance, y = mean_pct, fill = qualification)) +
     x = NULL, y = "% of cohort"
   ) +
   theme_minimal(base_size = 12)
-ggsave("figures/q1_fig4_qualification_age22.png", p4, width = 9, height = 6, dpi = 300, bg = "white")
+p4
 
 # Activity at age 19 
-act19 <- towns |>
+act19 <- towns %>%
   select(performance,
          `Higher education`      = activity_at_age_19_full_time_higher_education,
          `Further education`     = activity_at_age_19_sustained_further_education,
          `Apprenticeship`        = activity_at_age_19_appprenticeships,
          `Employed (earning 10k+)`      = activity_at_age_19_employment_with_earnings_above_10_000,
-         `Out of work`           = activity_at_age_19_out_of_work) |>
-  pivot_longer(-performance, names_to = "activity", values_to = "pct") |>
-  group_by(performance, activity) |>
-  summarise(mean_pct = mean(pct, na.rm = TRUE), .groups = "drop") |>
+         `Out of work`           = activity_at_age_19_out_of_work) %>%
+  pivot_longer(-performance, names_to = "activity", values_to = "pct") %>%
+  group_by(performance, activity) %>%
+  summarise(mean_pct = mean(pct, na.rm = TRUE), .groups = "drop") %>%
   mutate(activity = fct_reorder(activity, mean_pct))
 
 p5 <- ggplot(act19, aes(x = mean_pct, y = activity, fill = performance)) +
@@ -238,27 +264,23 @@ p5 <- ggplot(act19, aes(x = mean_pct, y = activity, fill = performance)) +
   ) +
   theme_minimal(base_size = 12) +
   theme(legend.position = "top")
-ggsave("figures/q1_fig5_activity_age19.png", p5, width = 9, height = 6, dpi = 300, bg = "white")
 
 # Top and bottom towns within each income group 
-extremes <- towns |>
-  group_by(income_flag) |>
-  arrange(desc(residual), .by_group = TRUE) |>
-  slice(c(1:5, (n() - 4):n())) |>
-  ungroup() |>
+extremes <- towns %>%
+  group_by(income_flag) %>%
+  arrange(desc(residual), .by_group = TRUE) %>%
+  slice(c(1:5, (n() - 4):n())) %>%
+  ungroup() %>%
   select(income_flag, town11nm, rgn11nm, size_flag, coastal_detailed,
          score22, predicted, residual, performance)
 print(extremes, n = Inf, width = Inf)
-write_csv(extremes, "figures/q1_top_bottom_towns.csv")
-write_csv(towns |> select(town11cd, town11nm, income_flag, score22, predicted, residual, performance),
-          "figures/q1_town_residuals.csv")
 
 baseline_col <- "All towns\n(baseline)"
 heat_data <- bind_rows(
-  overall_share |>
+  overall_share %>%
     mutate(performance = baseline_col, share = overall, diff_pp = NA_real_),
-  char_share |> mutate(performance = as.character(performance))
-) |>
+  char_share %>% mutate(performance = as.character(performance))
+) %>%
   mutate(
     performance = factor(performance,
                          levels = c(baseline_col, "Underperformer", "Typical", "Overperformer")),
@@ -267,29 +289,39 @@ heat_data <- bind_rows(
                                        "Travel-to-work area", "Region"))
   )
 
-p3 <- ggplot(heat_data, aes(x = performance, y = category, fill = diff_pp)) +
-  geom_tile(colour = "white", linewidth = 0.6) +
-  geom_text(aes(label = percent(share, accuracy = 1),
-                fontface = ifelse(performance == baseline_col, "bold", "plain")),
-            size = 3.2) +
-  # thin divider between the baseline column and the performance groups
-  geom_vline(xintercept = 1.5, colour = "grey30", linewidth = 0.5) +
-  facet_grid(characteristic ~ ., scales = "free_y", space = "free_y", switch = "y") +
-  scale_fill_gradient2(low = "steelblue", mid = "white", high = "red",
-                       midpoint = 0, na.value = "grey90",
-                       name = "Difference from\nbaseline (pp)") +
-  scale_x_discrete(position = "top") +
-  labs(
-    title = "What kinds of towns do better or worse than their income level would suggest?",
-    subtitle = paste0(
-      "Each column shows what share of a groups town fall in each category. Compare with the grey 'All towns' column.\nRed means more than baseline and blue means less than baseline"),
-    x = NULL, y = NULL
-  ) +
-  theme_minimal(base_size = 11) +
-  theme(strip.placement = "outside",
-        strip.text.y.left = element_text(angle = 0, face = "bold", hjust = 1),
-        axis.text.x.top = element_text(face = "bold"),
-        panel.grid = element_blank(),
-        plot.title.position = "plot")
-p3
+rate_long <- towns %>%
+  transmute(
+    performance,
+    `Town size`           = as.character(size_flag),
+    `Coastal status`      = case_when(
+      str_detect(coastal_detailed, "seaside")       ~ "Seaside town",
+      str_detect(coastal_detailed, "other coastal") ~ "Other coastal town",
+      str_detect(coastal_detailed, "non-coastal")   ~ "Non-coastal town"),
+    `Travel-to-work area` = ttwa_classification,
+    `Region`              = rgn11nm
+  ) %>%
+  pivot_longer(-performance, names_to = "characteristic", values_to = "category") %>%
+  filter(!is.na(category))
+
+rates <- rate_long %>%
+  group_by(characteristic, category) %>%
+  summarise(n = n(),
+            Underperform = mean(performance == "Underperformer"),
+            Overperform  = mean(performance == "Overperformer"),
+            .groups = "drop") %>%
+  mutate(label = paste0(category, " (", n, ")"),
+         characteristic = factor(characteristic,
+                                 levels = c("Town size", "Coastal status",
+                                            "Travel-to-work area", "Region")),
+         label = fct_reorder(label, Overperform - Underperform))
+
+overall_under <- mean(towns$performance == "Underperformer")
+overall_over  <- mean(towns$performance == "Overperformer")
+
+rates_plot <- rates %>%
+  pivot_longer(c(Underperform, Overperform), names_to = "outcome", values_to = "rate") %>%
+  mutate(x = ifelse(outcome == "Underperform", -rate, rate),
+         outcome = factor(outcome, levels = c("Underperform", "Overperform")))
+
+
 
