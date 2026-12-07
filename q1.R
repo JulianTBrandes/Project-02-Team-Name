@@ -275,7 +275,7 @@ p3 <- ggplot(heat_data, aes(x = performance, y = category, fill = diff_pp)) +
   # thin divider between the baseline column and the performance groups
   geom_vline(xintercept = 1.5, colour = "grey30", linewidth = 0.5) +
   facet_grid(characteristic ~ ., scales = "free_y", space = "free_y", switch = "y") +
-  scale_fill_gradient2(low = "lightblue", mid = "white", high = "red",
+  scale_fill_gradient2(low = "steelblue", mid = "white", high = "red",
                        midpoint = 0, na.value = "grey90",
                        name = "Difference from\nbaseline (pp)") +
   scale_x_discrete(position = "top") +
