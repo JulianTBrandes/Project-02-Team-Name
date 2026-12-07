@@ -252,3 +252,44 @@ print(extremes, n = Inf, width = Inf)
 write_csv(extremes, "figures/q1_top_bottom_towns.csv")
 write_csv(towns |> select(town11cd, town11nm, income_flag, score22, predicted, residual, performance),
           "figures/q1_town_residuals.csv")
+
+baseline_col <- "All towns\n(baseline)"
+heat_data <- bind_rows(
+  overall_share |>
+    mutate(performance = baseline_col, share = overall, diff_pp = NA_real_),
+  char_share |> mutate(performance = as.character(performance))
+) |>
+  mutate(
+    performance = factor(performance,
+                         levels = c(baseline_col, "Underperformer", "Typical", "Overperformer")),
+    characteristic = factor(characteristic,
+                            levels = c("Town size", "Coastal status",
+                                       "Travel-to-work area", "Region"))
+  )
+
+p3 <- ggplot(heat_data, aes(x = performance, y = category, fill = diff_pp)) +
+  geom_tile(colour = "white", linewidth = 0.6) +
+  geom_text(aes(label = percent(share, accuracy = 1),
+                fontface = ifelse(performance == baseline_col, "bold", "plain")),
+            size = 3.2) +
+  # thin divider between the baseline column and the performance groups
+  geom_vline(xintercept = 1.5, colour = "grey30", linewidth = 0.5) +
+  facet_grid(characteristic ~ ., scales = "free_y", space = "free_y", switch = "y") +
+  scale_fill_gradient2(low = "lightblue", mid = "white", high = "red",
+                       midpoint = 0, na.value = "grey90",
+                       name = "Difference from\nbaseline (pp)") +
+  scale_x_discrete(position = "top") +
+  labs(
+    title = "What kinds of towns do better or worse than their income level would suggest?",
+    subtitle = paste0(
+      "Each column shows what share of a groups town fall in each category. Compare with the grey 'All towns' column.\nRed means more than baseline and blue means less than baseline"),
+    x = NULL, y = NULL
+  ) +
+  theme_minimal(base_size = 11) +
+  theme(strip.placement = "outside",
+        strip.text.y.left = element_text(angle = 0, face = "bold", hjust = 1),
+        axis.text.x.top = element_text(face = "bold"),
+        panel.grid = element_blank(),
+        plot.title.position = "plot")
+p3
+
