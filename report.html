@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Educational Attainment of Young People in English Towns</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="report_files/libs/clipboard/clipboard.min.js"></script>
+<script src="report_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="report_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="report_files/libs/quarto-html/popper.min.js"></script>
+<script src="report_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="report_files/libs/quarto-html/anchor.min.js"></script>
+<link href="report_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="report_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="report_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="report_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="report_files/libs/bootstrap/bootstrap-138a6193a3bd40baf1e627da441a4734.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Educational Attainment of Young People in English Towns</h1>
+<p class="subtitle lead">Investigating the Geographic and Socioeconomic Factors Associated with Educational Outcomes of Young People in English Towns</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Julian Brandes, Claire Chen, Andrew King </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introduction" class="level1">
+<h1>Introduction</h1>
+<p>The goal of this project is to investigate what and how geographic and socioeconomic factors influence the educational outcomes attained by young people in English Towns. The reason our team selected the dataset, “Educational Attainment of Young People in English Towns,” is because we are interested in exploring the differences in educational achievement and the factors that may contribute to these variations. The dataset covers 1,104 towns and cities in England. It follows one cohort of state-school pupils who sat their GCSEs in 2012-13 through to age 22, recording their qualifications and activities at each stage alongside town characteristics such as size, region, coastal status and income deprivation. The original analysis done by the Office for National Statistics (ONS) found that town size and income is closely related to educational attainment. Our study will allow us to gain valuable insight into educational inequalities and the opportunities available to young people in different communities. This dataset also provides us with a range of variables that allow us to identify relationships between geographic location and socioeconomic factors.</p>
+</section>
+<section id="question-1-among-towns-with-similar-levels-of-income-how-much-do-educational-outcomes-vary-and-which-geographic-characteristics-size-coastal-status-region-distinguish-the-towns-that-outperform-from-those-that-underperform" class="level1">
+<h1>Question 1: Among towns with similar levels of income, how much do educational outcomes vary, and which geographic characteristics (size, coastal status, region) distinguish the towns that outperform from those that underperform?</h1>
+<section id="introduction-1" class="level2">
+<h2 class="anchored" data-anchor-id="introduction-1">Introduction</h2>
+<p>Where young people grow up is closely linked to how far they go in education, and income is often seen as the mean reason. Towns with more residents on low incomes tend to have a lower attainment however the income alone may not explain why some towns do much better or worse when compared to other towns. The question that we drafted was as follows: Among towns with similar levels of income, how much do educational outcomes still vary, and which geographic characteristics (size, coastal status, region) distinguish the towns that outperform from those that underperform? The reason we are interested in this question is because if towns with similar incomes still differ widely, then income alone does not explain educational inequality. Identifying which kinds of places overperform or underperform expectations could shed light on different advantages and disadvantages that were not previously thought of.</p>
+</section>
+<section id="approach" class="level2">
+<h2 class="anchored" data-anchor-id="approach">Approach</h2>
+<p>To answer this question we first excluded London and other places classified as cities to only focus on towns. We used the datasets 1,082 English towns. We are taking a look at the average qualification level that young people in each town reached by the age of 22. We account for income using <code>income_flag</code>, which groups towns into lower, mid and higher income deprivation. In order to describe each town, we use <code>size_flag</code> (small, medium or large), <code>coastal_detailed</code> (seaside, other coastal or non-coastal), <code>ttwa_classification</code> (the type wider area people travel work in) and <code>rgn11nm</code> (region). Since the data are town-level averages for one cohort, the results describe patterns across towns rather than individuals, and associations rather than causes</p>
+</section>
+<section id="analysis-figure-1" class="level2">
+<h2 class="anchored" data-anchor-id="analysis-figure-1">Analysis Figure 1</h2>
+<p>Our first plot is a box plot with jittered points, and an income group on the x-axis, age-22 score on the y-axis. The color is mapped to indicate whether towns in that income group are underperformers, overperformers, or typical. We picked a box plot because it summarises the spread of numeric values within each group (the median, the middle 50% and the full range), which directly shows how much outcomes vary among towns with similar incomes. Overlaying every town as a jittered point keeps individual towns visible instead of them being mushed together inside of the box. A white diamond will mark each group’s predicted value which is just the average.</p>
+</section>
+<section id="discussion-figure-1" class="level2">
+<h2 class="anchored" data-anchor-id="discussion-figure-1">Discussion Figure 1</h2>
+</section>
+<section id="analysis-figure-2" class="level2">
+<h2 class="anchored" data-anchor-id="analysis-figure-2">Analysis Figure 2</h2>
+<p>The second chart is a diverging box chart that is faceted by characteristic. For each type of town a bar extending left shows the percentage of towns that underperform, and a bar extending to the right shows the percentage of towns that overperform. The way the chart reads is that you are showed the percentage of towns that overperform or underperform relative to their income groups. This chart suits this part of this question because we are comparing a single proportion across many categories, and bar length makes those comparisons very easy to read. Placing the two bars back to back lets the reader see both bars in a clear way, and it is easy to see what characteristic is being shown when looking at.</p>
+</section>
+<section id="discussion-figure-2" class="level2">
+<h2 class="anchored" data-anchor-id="discussion-figure-2">Discussion Figure 2</h2>
+</section>
+</section>
+<section id="question-2-to-what-extent-are-different-socioeconomic-town-characteristics-population-job-density-university-status-associated-with-variation-in-educational-attainment-after-accounting-for-income" class="level1">
+<h1>Question 2: To what extent are different socioeconomic town characteristics (population, job density, university status) associated with variation in educational attainment, after accounting for income?</h1>
+<section id="introduction-2" class="level2">
+<h2 class="anchored" data-anchor-id="introduction-2">Introduction</h2>
+<p>We expect educational attainment to be affected mostly by income so we wanted to account for that and look at other factors which might also influence educational attainment. For this investigation we look at population size, job density, travel to work classification, percentage of citizens aged 35 to 64 with level 4+ qualification, and university status. To explore how these characteristics are associated with educational outcomes, we fit a linear model with educational score as the independent variable and the other variables as dependent. Like Question 1, this analysis uses town-level aggregates from a single student cohort. Therefore, our findings will describe associations across towns rather than individual experiences and cannot establish causal relationships. We are also concerned about multicollinearity of factors so we calculate Cramér’s V matrix which is a measure of correlation of categorical variables. It works by comparing the observed counts of variable combinations with the expected counts if we assume complete independence.</p>
+</section>
+<section id="approach-1" class="level2">
+<h2 class="anchored" data-anchor-id="approach-1">Approach</h2>
+<p>As done in question 1, we filter out cities and focus on towns. To check for multicollinearity, a pairwise Cramér’s V matrix was calculated. For each pair of categorical variables, a contingency table was calculated. Cramér’s V was then calculated from the difference between the observed contingency table and the contingency table assuming complete independence:</p>
+<p><span class="math display">\[
+V = \sqrt{\frac{\chi^2}{n \cdot \min(r-1,c-1)}}
+\]</span></p>
+<p>where <span class="math inline">\(n\)</span> is the number of observations, and <span class="math inline">\(r\)</span> and <span class="math inline">\(c\)</span> are the number of rows and columns in the contingency table, respectively. This process was repeated for all variable pairs to produce a symmetric matrix. After multicollinearity is assessed, we then fit a linear model with <code>educational_score</code> as the dependent variable and <code>income_flag</code>, <code>size_flag</code>, <code>job_density_flag</code>, <code>university_flag</code>, <code>level4qual_residents35_64_2011</code>, and <code>ttwa_classification</code> as the independent variables.</p>
+</section>
+<section id="analysis-figure-1-1" class="level2">
+<h2 class="anchored" data-anchor-id="analysis-figure-1-1">Analysis Figure 1</h2>
+<p>The first plot for this question is a correlogram. It shows the association between categorical variable pairs. A value of 0 means absolute independence and a value of 1 means complete correlation. This plot was chosen because it easily shows which variable pairs have the strongest correlation. Overlaying Cramér’s Value makes it easy to read off if the specific values are needed.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="report_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="discussion-figure-1-1" class="level2">
+<h2 class="anchored" data-anchor-id="discussion-figure-1-1">Discussion Figure 1</h2>
+<p>Figure 1 shows that there is generally limited collinearity between the variables. There is some correlation between town size, income and job density, which is unsurprising given that these factors are related to employment opportunities. However, these correlations are unlikely to substantially affect the results of this study.</p>
+<p>The strongest correlations are between university status and town size, and between the proportion of adults with Level 4+ qualifications and income. The correlation between town size and university status is expected and will be taken into consideration when interpreting the results. Similarly, the correlation between adult educational attainment (Level 4+ qualifications) and income is unsurprising. However, this relationship requires particular attention, as one of the aims of this study is to isolate the effects of income and educational attainment.</p>
+</section>
+<section id="analysis-figure-2-1" class="level2">
+<h2 class="anchored" data-anchor-id="analysis-figure-2-1">Analysis Figure 2</h2>
+<p>The second plot of this question is a coefficient plot. The figure shows the direction and strength of each coefficient relative to its reference category. Positive coefficients indicate higher education scores relative to the reference category, while negative coefficients indicate lower scores. Coefficients that are statistically significant at the 5% level are highlighted in blue, while non-significant coefficients are shown in orange.</p>
+<p>The reference categories for the categorical predictors are:</p>
+<ul>
+<li>Income: Higher deprivation towns</li>
+<li>Job density: Mixed</li>
+<li>Population size: Large Towns</li>
+<li>University access: No university</li>
+<li>TTWA classification: Majority conurbation</li>
+<li>Level 4+ qualifications (ages 35–64): High</li>
+</ul>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="report_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="discussion-figure-2-1" class="level2">
+<h2 class="anchored" data-anchor-id="discussion-figure-2-1">Discussion Figure 2</h2>
+<p>Figure 2 shows that, as expected, income affects educational attainment. Job density, town size, and university access have coefficients close to zero and are not statistically significant. This suggests that there is insufficient statistical evidence to conclude that these factors affect educational attainment.</p>
+<p>The figure also shows that travel-to-work area classification is associated with educational attainment. Rural areas and areas consisting of small towns tend to have lower educational attainment than large towns, relative to continuous urban areas. Another factor significantly associated with educational attainment is the qualification level of adults aged 35 to 64. Towns with less educated adults tend to have less educated children. However, adult educational attainment is also correlated with income, making it difficult to distinguish the causal interplay between these three factors.</p>
+<p>In conclusion, the results suggest that educational attainment is less strongly associated with a town’s primary characteristics, such as population size or job density, and depends more on the opportunities available in the surrounding area. Although speculative, one possible explanation is that governments concentrate resources in urban areas, which are often more closely interconnected.</p>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

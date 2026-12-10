@@ -1,0 +1,234 @@
+---
+title: "Educational Attainment of Young People in English Towns"
+subtitle: "Investigating the Geographic and Socioeconomic Factors Associated with Educational Outcomes of Young People in English Towns"
+authors: "Julian Brandes, Claire Chen, Andrew King"
+format: html
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+# Introduction 
+
+The goal of this project is to investigate what and how geographic and socioeconomic factors influence the educational outcomes attained by young people in English Towns. The reason our team selected the dataset, “Educational Attainment of Young People in English Towns,” is because we are interested in exploring the differences in educational achievement and the factors that may contribute to these variations. The dataset covers 1,104 towns and cities in England. It follows one cohort of state-school pupils who sat their GCSEs in 2012-13 through to age 22, recording their qualifications and activities at each stage alongside town characteristics such as size, region, coastal status and income deprivation. The original analysis done by the Office for National Statistics (ONS) found that town size and income is closely related to educational attainment. Our study will allow us to gain valuable insight into educational inequalities and the opportunities available to young people in different communities. This dataset also provides us with a range of variables that allow us to identify relationships between geographic location and socioeconomic factors. 
+
+```{r, }
+library(tidyverse)
+library(broom)
+library(scales)
+library(ggcorrplot)
+
+english_education <- read_csv("data/english_education.csv") |>
+  filter(!is.na(town11cd)) |>
+  filter(size_flag != "City")
+```
+
+
+# Question 1: Among towns with similar levels of income, how much do educational outcomes vary, and which geographic characteristics (size, coastal status, region) distinguish the towns that outperform from those that underperform?
+
+## Introduction
+
+Where young people grow up is closely linked to how far they go in education, and income is often seen as the mean reason. Towns with more residents on low incomes tend to have a lower attainment however the income alone may not explain why some towns do much better or worse when compared to other towns. The question that we drafted was as follows: Among towns with similar levels of income, how much do educational outcomes still vary, and which geographic characteristics (size, coastal status, region) distinguish the towns that outperform from those that underperform? The reason we are interested in this question is because if towns with similar incomes still differ widely, then income alone does not explain educational inequality. Identifying which kinds of places overperform or underperform expectations could shed light on different advantages and disadvantages that were not previously thought of. 
+
+## Approach
+
+To answer this question we first excluded London and other places classified as cities to only focus on towns. We used the datasets 1,082 English towns. We are taking a look at the average qualification level that young people in each town reached by the age of 22. We account for income using `income_flag`, which groups towns into lower, mid and higher income deprivation. In order to describe each town, we use `size_flag`  (small, medium or large), `coastal_detailed` (seaside, other coastal or non-coastal),  `ttwa_classification` (the type wider area people travel work in) and `rgn11nm` (region). Since the data are town-level averages for one cohort, the results describe patterns across towns rather than individuals, and associations rather than causes
+
+## Analysis Figure 1
+
+Our first plot is a box plot with jittered points, and an income group on the x-axis, age-22 score on the y-axis. The color is mapped to indicate whether towns in that income group are underperformers, overperformers, or typical. We picked a box plot because it summarises the spread of numeric values within each group (the median, the middle 50% and the full range), which directly shows how much outcomes vary among towns with similar incomes.  Overlaying every town as a jittered point keeps individual towns visible instead of them being mushed together inside of the box. A white diamond will mark each group's predicted value which is just the average. 
+
+```{r q1plot1}
+
+```
+
+## Discussion Figure 1
+
+## Analysis Figure 2
+
+The second chart is a diverging box chart that is faceted by characteristic. For each type of town a bar extending left shows the percentage of towns that underperform, and a bar extending to the right shows the percentage of towns that overperform. The way the chart reads is that you are showed the percentage of towns that overperform or underperform relative to their income groups. This chart suits this part of this question because we are comparing a single proportion across many categories, and bar length makes those comparisons very easy to read. Placing the two bars back to back lets the reader see both bars in a clear way, and it is easy to see what characteristic is being shown when looking at. 
+
+```{r q1plot2}
+
+```
+
+## Discussion Figure 2
+
+# Question 2: To what extent are different socioeconomic town characteristics (population, job density, university status) associated with variation in educational attainment, after accounting for income?
+
+## Introduction 
+
+We expect educational attainment to be affected mostly by income so we wanted to account for that and look at other factors which might also influence educational attainment. For this investigation we look at population size, job density, travel to work classification, percentage of citizens aged 35 to 64 with level 4+ qualification, and university status. To explore how these characteristics are associated with educational outcomes, we fit a linear model with educational score as the independent variable and the other variables as dependent. Like Question 1, this analysis uses town-level aggregates from a single student cohort. Therefore, our findings will describe associations across towns rather than individual experiences and cannot establish causal relationships. We are also concerned about multicollinearity of factors so we calculate Cramér's V matrix which is a measure of correlation of categorical variables. It works by comparing the observed counts of variable combinations with the expected counts if we assume complete independence. 
+
+## Approach 
+
+As done in question 1, we filter out cities and focus on towns. To check for multicollinearity, a pairwise Cramér’s V matrix was calculated. For each pair of categorical variables, a contingency table was calculated. Cramér’s V was then calculated from the difference between the observed contingency table and the contingency table assuming complete independence:
+
+$$
+V = \sqrt{\frac{\chi^2}{n \cdot \min(r-1,c-1)}}
+$$
+
+where $n$ is the number of observations, and $r$ and $c$ are the number of rows and columns in the contingency table, respectively. This process was repeated for all variable pairs to produce a symmetric matrix. After multicollinearity is assessed, we then fit a linear model with `educational_score` as the dependent variable and `income_flag`, `size_flag`, `job_density_flag`, `university_flag`, `level4qual_residents35_64_2011`, and `ttwa_classification` as the independent variables. 
+
+## Analysis Figure 1
+
+The first plot for this question is a correlogram. It shows the association between categorical variable pairs. A value of 0 means absolute independence and a value of 1 means complete correlation. This plot was chosen because it easily shows which variable pairs have the strongest correlation. Overlaying Cramér's Value makes it easy to read off if the specific values are needed. 
+
+```{r}
+
+cramerV <- function(x, y) {
+  #Receives two categorical columns 
+  
+  # Creates contingency table (Shows the permutation from the original df)
+  tab <- table(x, y)
+  
+  # Calculates chi-squared statistic
+  chi <- chisq.test(tab, correct = FALSE)
+  
+  # Calculates number of observations
+  n <- sum(tab)
+  
+  # Calculates Cramér's V
+  v <- sqrt(chi$statistic / (n * min(nrow(tab) - 1, ncol(tab) - 1)))
+  
+  return(as.numeric(v))
+}
+
+cramer_mat <- function(data) {
+  
+  # Initializes matrix
+  vars <- colnames(data)
+  n <- length(vars)
+  
+  mat <- matrix(NA, nrow = n, ncol = n,
+                dimnames = list(vars, vars))
+  
+  # Calculates pairwise Cramér's V
+  for (i in seq_len(n)) {
+    for (j in seq_len(n)) {
+      
+      if (i == j) {
+        mat[i, j] <- 1
+      } else {
+        mat[i, j] <- cramerV(data[[i]], data[[j]])
+      }
+    }
+  }
+  
+  return(mat)
+}
+
+categorical_vars <- english_education |>
+  select(
+    income_flag,
+    size_flag,
+    job_density_flag,
+    university_flag,
+    level4qual_residents35_64_2011,
+    ttwa_classification
+  )
+
+cramer_matrix <- cramer_mat(categorical_vars)
+
+# Define descriptive labels
+variable_labels <- c(
+  income_flag = "Income",
+  size_flag = "Town size",
+  job_density_flag = "Job density",
+  university_flag = "University status",
+  level4qual_residents35_64_2011 = "Level 4+ qualifications (ages 35–64)",
+  ttwa_classification = "TTWA classification"
+)
+
+# Rename matrix dimensions
+colnames(cramer_matrix) <- variable_labels[colnames(cramer_matrix)]
+rownames(cramer_matrix) <- variable_labels[rownames(cramer_matrix)]
+
+# Plot
+cramer_plot <- ggcorrplot(
+  cramer_matrix,
+  type = "lower",
+  lab = TRUE,
+  title = "Cramér's V Association Matrix"
+) +
+  scale_fill_gradient(
+    low = "white",
+    high = "#08519C",
+    limits = c(0, 1),
+    name = "Cramér's V"
+  )
+
+cramer_plot
+```
+
+## Discussion Figure 1
+
+Figure 1 shows that there is generally limited collinearity between the variables. There is some correlation between town size, income and job density, which is unsurprising given that these factors are related to employment opportunities. However, these correlations are unlikely to substantially affect the results of this study.
+
+The strongest correlations are between university status and town size, and between the proportion of adults with Level 4+ qualifications and income. The correlation between town size and university status is expected and will be taken into consideration when interpreting the results. Similarly, the correlation between adult educational attainment (Level 4+ qualifications) and income is unsurprising. However, this relationship requires particular attention, as one of the aims of this study is to isolate the effects of income and educational attainment.
+
+## Analysis Figure 2
+
+The second plot of this question is a coefficient plot. The figure shows the direction and strength of each coefficient relative to its reference category. Positive coefficients indicate higher education scores relative to the reference category, while negative coefficients indicate lower scores. Coefficients that are statistically significant at the 5% level are highlighted in blue, while non-significant coefficients are shown in orange. 
+
+The reference categories for the categorical predictors are:
+
+- Income: Higher deprivation towns
+- Job density: Mixed
+- Population size: Large Towns
+- University access: No university
+- TTWA classification: Majority conurbation
+- Level 4+ qualifications (ages 35–64): High
+
+```{r}
+model <- lm(education_score ~ income_flag + size_flag + job_density_flag + university_flag + level4qual_residents35_64_2011 + ttwa_classification, data = english_education)
+
+model_coefficients <- tidy(model, conf.int = TRUE) |>
+  filter(term != "(Intercept)") |>
+  mutate(
+    term = term |>
+      str_replace("^income_flag", "Income - ") |>
+      str_replace("^size_flag", "Population size - ") |>
+      str_replace("^job_density_flag", "Job density - ") |>
+      str_replace("^university_flag", "University access - ") |>
+      str_replace("^level4qual_residents35_64_2011", "Level 4+ qualifications (ages 35–64) - ") |>
+      str_replace("^ttwa_classification", "TTWA classification - "),
+    significance = case_when(
+      p.value < 0.05 ~ "Significant",
+      TRUE ~ "Not Significant"
+    )
+  )
+
+regression_plot <- ggplot(model_coefficients,
+       aes(x = estimate, y = reorder(term, estimate))) +
+  geom_pointrange(
+    aes(xmin = conf.low, xmax = conf.high, color = significance)
+  ) +
+  scale_color_manual(values = c(
+    "Significant" = "#0072B2",
+    "Not Significant" = "#E69F00"
+  )) +
+  geom_vline(xintercept = 0, linetype = "dashed", color = "red") +
+  labs(
+    x = "Regression coefficient",
+    y = NULL,
+    color = "Significance"
+  ) +
+  theme_minimal()
+
+regression_plot
+```
+
+
+## Discussion Figure 2
+
+Figure 2 shows that, as expected, income affects educational attainment. Job density, town  size, and university access have coefficients close to zero and are not statistically significant. This suggests that there is insufficient statistical evidence to conclude that these factors affect educational attainment.
+
+The figure also shows that travel-to-work area classification is associated with educational attainment. Rural areas and areas consisting of small towns tend to have lower educational attainment than large towns, relative to continuous urban areas. Another factor significantly associated with educational attainment is the qualification level of adults aged 35 to 64. Towns with less educated adults tend to have less educated children. However, adult educational attainment is also correlated with income, making it difficult to distinguish the causal interplay between these three factors.
+
+In conclusion, the results suggest that educational attainment is less strongly associated with a town’s primary characteristics, such as population size or job density, and depends more on the opportunities available in the surrounding area. Although speculative, one possible explanation is that governments concentrate resources in urban areas, which are often more closely interconnected.
+
+
+
+
