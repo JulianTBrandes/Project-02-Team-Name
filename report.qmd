@@ -33,7 +33,7 @@ Where young people grow up is closely linked to how far they go in education, an
 
 ## Approach
 
-To answer this question we first excluded London and other places classified as cities to only focus on towns. We used the datasets 1,082 English towns. We are taking a look at the average qualification level that young people in each town reached by the age of 22. We account for income using `income_flag`, which groups towns into lower, mid and higher income deprivation. In order to describe each town, we use `size_flag`  (small, medium or large), `coastal_detailed` (seaside, other coastal or non-coastal),  `ttwa_classification` (the type wider area people travel work in) and `rgn11nm` (region). Since the data are town-level averages for one cohort, the results describe patterns across towns rather than individuals, and associations rather than causes
+To answer this question we first excluded London and other places classified as cities to only focus on towns. We used the datasets 1,082 English towns. We are taking a look at the average qualification level that young people in each town reached by the age of 22. We account for income using `income_flag`, which groups towns into lower, mid and higher income deprivation. In order to describe each town, we use `size_flag`  (small, medium or large), `coastal_detailed` (seaside, other coastal or non-coastal),  `ttwa_classification` (the type wider area people travel work in) and `rgn11nm` (region). Since the data are town-level averages for one cohort, the results describe patterns across towns rather than individuals, and associations rather than causes.
 
 ## Analysis Figure 1
 
@@ -45,6 +45,12 @@ Our first plot is a box plot with jittered points, and an income group on the x-
 
 ## Discussion Figure 1
 
+From an objective perspective, the figure first shows that average educational outcomes differ across levels of income deprivation. Overall, towns with lower levels of income deprivation have higher educational outcomes than those with higher levels of income deprivation. It is important to note that the figure only shows the association between income deprivation and educational outcomes. We cannot conclude from this figure alone that income deprivation negatively affects educational outcomes.
+
+Another important finding is that educational outcomes also vary among towns with similar levels of income deprivation, as each group has dots at different heights. This pattern suggests that income deprivation is not the only factor associated with differences in educational outcomes.
+
+To speculate about the potential reasons behind these findings, we suggest that family educational background may help explain why some towns perform better than others despite having similar levels of income deprivation. Differences in school quality and academic support may also contribute to the variation in educational outcomes. Another possible factor is geographic location, as access to universities and transportation may create different educational opportunities across towns.
+
 ## Analysis Figure 2
 
 The second chart is a diverging box chart that is faceted by characteristic. For each type of town a bar extending left shows the percentage of towns that underperform, and a bar extending to the right shows the percentage of towns that overperform. The way the chart reads is that you are showed the percentage of towns that overperform or underperform relative to their income groups. This chart suits this part of this question because we are comparing a single proportion across many categories, and bar length makes those comparisons very easy to read. Placing the two bars back to back lets the reader see both bars in a clear way, and it is easy to see what characteristic is being shown when looking at. 
@@ -54,6 +60,16 @@ The second chart is a diverging box chart that is faceted by characteristic. For
 ```
 
 ## Discussion Figure 2
+
+The plot examines other factors that might be associated with educational outcomes. In particular, town size, coastal status, travel-to-work area, and region show noticeable differences in the proportions of overperforming and underperforming towns. This suggests that apart from income deprivation, other town characteristics may also be associated with differences in relative educational performance.
+
+The ONS study found that small towns had higher average educational outcomes but also greater variation in scores. In contrast, our analysis focuses on performance relative to what income deprivation predicts. Although large towns have a slightly higher proportion of overperformers and a much lower proportion of underperformers, this does not contradict the ONS findings because we measure relative rather than actual performance.
+
+To speculate about the potential reasons, differences in educational resources, access to learning opportunities, and family support may help explain why some towns achieve better educational outcomes than expected for their levels of income deprivation. Specifically, towns in majority conurbation areas might have better access to educational resources and opportunities, which could help towns perform above expectations despite income deprivation.
+
+As for the limitations, the sample sizes vary considerably across categories, so the results for smaller groups may be more sensitive to a small number of towns. Moreover, some town characteristics may be correlated with each other. For example, town size and travel-to-work area classification may overlap, as some large towns may also be located in majority conurbation areas.
+
+
 
 # Question 2: To what extent are different socioeconomic town characteristics (population, job density, university status) associated with variation in educational attainment, after accounting for income?
 

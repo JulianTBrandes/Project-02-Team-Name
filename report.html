@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="report_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="report_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="report_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="report_files/libs/bootstrap/bootstrap-138a6193a3bd40baf1e627da441a4734.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="report_files/libs/bootstrap/bootstrap-efbb37e9afcc02144ebbc7afd12a776f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
@@ -114,7 +114,7 @@ window.Quarto = {
 </section>
 <section id="approach" class="level2">
 <h2 class="anchored" data-anchor-id="approach">Approach</h2>
-<p>To answer this question we first excluded London and other places classified as cities to only focus on towns. We used the datasets 1,082 English towns. We are taking a look at the average qualification level that young people in each town reached by the age of 22. We account for income using <code>income_flag</code>, which groups towns into lower, mid and higher income deprivation. In order to describe each town, we use <code>size_flag</code> (small, medium or large), <code>coastal_detailed</code> (seaside, other coastal or non-coastal), <code>ttwa_classification</code> (the type wider area people travel work in) and <code>rgn11nm</code> (region). Since the data are town-level averages for one cohort, the results describe patterns across towns rather than individuals, and associations rather than causes</p>
+<p>To answer this question we first excluded London and other places classified as cities to only focus on towns. We used the datasets 1,082 English towns. We are taking a look at the average qualification level that young people in each town reached by the age of 22. We account for income using <code>income_flag</code>, which groups towns into lower, mid and higher income deprivation. In order to describe each town, we use <code>size_flag</code> (small, medium or large), <code>coastal_detailed</code> (seaside, other coastal or non-coastal), <code>ttwa_classification</code> (the type wider area people travel work in) and <code>rgn11nm</code> (region). Since the data are town-level averages for one cohort, the results describe patterns across towns rather than individuals, and associations rather than causes.</p>
 </section>
 <section id="analysis-figure-1" class="level2">
 <h2 class="anchored" data-anchor-id="analysis-figure-1">Analysis Figure 1</h2>
@@ -122,6 +122,9 @@ window.Quarto = {
 </section>
 <section id="discussion-figure-1" class="level2">
 <h2 class="anchored" data-anchor-id="discussion-figure-1">Discussion Figure 1</h2>
+<p>From an objective perspective, the figure first shows that average educational outcomes differ across levels of income deprivation. Overall, towns with lower levels of income deprivation have higher educational outcomes than those with higher levels of income deprivation. It is important to note that the figure only shows the association between income deprivation and educational outcomes. We cannot conclude from this figure alone that income deprivation negatively affects educational outcomes.</p>
+<p>Another important finding is that educational outcomes also vary among towns with similar levels of income deprivation, as each group has dots at different heights. This pattern suggests that income deprivation is not the only factor associated with differences in educational outcomes.</p>
+<p>To speculate about the potential reasons behind these findings, we suggest that family educational background may help explain why some towns perform better than others despite having similar levels of income deprivation. Differences in school quality and academic support may also contribute to the variation in educational outcomes. Another possible factor is geographic location, as access to universities and transportation may create different educational opportunities across towns.</p>
 </section>
 <section id="analysis-figure-2" class="level2">
 <h2 class="anchored" data-anchor-id="analysis-figure-2">Analysis Figure 2</h2>
@@ -129,6 +132,10 @@ window.Quarto = {
 </section>
 <section id="discussion-figure-2" class="level2">
 <h2 class="anchored" data-anchor-id="discussion-figure-2">Discussion Figure 2</h2>
+<p>The plot examines other factors that might be associated with educational outcomes. In particular, town size, coastal status, travel-to-work area, and region show noticeable differences in the proportions of overperforming and underperforming towns. This suggests that apart from income deprivation, other town characteristics may also be associated with differences in relative educational performance.</p>
+<p>The ONS study found that small towns had higher average educational outcomes but also greater variation in scores. In contrast, our analysis focuses on performance relative to what income deprivation predicts. Although large towns have a slightly higher proportion of overperformers and a much lower proportion of underperformers, this does not contradict the ONS findings because we measure relative rather than actual performance.</p>
+<p>To speculate about the potential reasons, differences in educational resources, access to learning opportunities, and family support may help explain why some towns achieve better educational outcomes than expected for their levels of income deprivation. Specifically, towns in majority conurbation areas might have better access to educational resources and opportunities, which could help towns perform above expectations despite income deprivation.</p>
+<p>As for the limitations, the sample sizes vary considerably across categories, so the results for smaller groups may be more sensitive to a small number of towns. Moreover, some town characteristics may be correlated with each other. For example, town size and travel-to-work area classification may overlap, as some large towns may also be located in majority conurbation areas.</p>
 </section>
 </section>
 <section id="question-2-to-what-extent-are-different-socioeconomic-town-characteristics-population-job-density-university-status-associated-with-variation-in-educational-attainment-after-accounting-for-income" class="level1">
