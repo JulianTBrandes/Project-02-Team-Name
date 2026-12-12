@@ -40,7 +40,66 @@ To answer this question we first excluded London and other places classified as 
 Our first plot is a box plot with jittered points, and an income group on the x-axis, age-22 score on the y-axis. The color is mapped to indicate whether towns in that income group are underperformers, overperformers, or typical. We picked a box plot because it summarises the spread of numeric values within each group (the median, the middle 50% and the full range), which directly shows how much outcomes vary among towns with similar incomes.  Overlaying every town as a jittered point keeps individual towns visible instead of them being mushed together inside of the box. A white diamond will mark each group's predicted value which is just the average. 
 
 ```{r q1plot1}
+towns <- english_education %>%
+  filter(income_flag %in% c("Lower deprivation towns",
+                            "Mid deprivation towns",
+                            "Higher deprivation towns"),
+         !is.na(highest_level_qualification_achieved_b_age_22_average_score)) %>%
+  mutate(
+    income_flag = factor(income_flag,
+                         levels = c("Lower deprivation towns",
+                                    "Mid deprivation towns",
+                                    "Higher deprivation towns")),
+    size_flag = factor(size_flag,
+                       levels = c("Small Towns", "Medium Towns", "Large Towns")),
+    score22 = highest_level_qualification_achieved_b_age_22_average_score
+  )
 
+cat("Towns analysed:", nrow(towns), "\n")
+
+# Model age-22 score ~ income group
+
+fit <- lm(score22 ~ income_flag, data = towns)
+# print(summary(fit))
+# cat(sprintf("\nIncome group explains %.1f%% of the variation in age-22 scores;\n%.1f%% is left over within income groups.\n",
+#             100 * glance(fit)$r.squared, 100 * (1 - glance(fit)$r.squared)))
+
+resid_sd <- sd(residuals(fit))
+
+towns <- towns %>%
+  mutate(
+    predicted = fitted(fit),
+    residual  = residuals(fit),
+    performance = case_when(
+      residual >  resid_sd ~ "Overperformer",
+      residual < -resid_sd ~ "Underperformer",
+      TRUE                 ~ "Typical"
+    ),
+    performance = factor(performance,
+                         levels = c("Underperformer", "Typical", "Overperformer"))
+  )
+
+perf_cols <- c(Underperformer = "#C0392B", Typical = "grey70", Overperformer = "#2471A3")
+
+
+# Figure 1: spread of outcomes within each income group
+p1 <- ggplot(towns, aes(x = income_flag, y = score22)) +
+  geom_boxplot(outlier.shape = NA, fill = NA, colour = "grey40", width = 0.5) +
+  geom_jitter(aes(colour = performance), width = 0.18, alpha = 0.7, size = 1.4) +
+  stat_summary(fun = mean, geom = "point", shape = 23, size = 3,
+               fill = "white", colour = "black") +
+  scale_colour_manual(values = perf_cols, name = NULL) +
+  labs(
+    title = "Educational outcomes vary widely among towns with similar income levels",
+    subtitle = sprintf(
+      "Each point is a town. Colour = residual from score ~ income group (+/-1 SD = %.2f). Diamond = group mean.",
+      resid_sd),
+    x = NULL,
+    y = "Average qualification score at age 22"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "top", panel.grid.major.x = element_blank())
+p1
 ```
 
 ## Discussion Figure 1
@@ -56,7 +115,69 @@ To speculate about the potential reasons behind these findings, we suggest that 
 The second chart is a diverging box chart that is faceted by characteristic. For each type of town a bar extending left shows the percentage of towns that underperform, and a bar extending to the right shows the percentage of towns that overperform. The way the chart reads is that you are showed the percentage of towns that overperform or underperform relative to their income groups. This chart suits this part of this question because we are comparing a single proportion across many categories, and bar length makes those comparisons very easy to read. Placing the two bars back to back lets the reader see both bars in a clear way, and it is easy to see what characteristic is being shown when looking at. 
 
 ```{r q1plot2}
+rate_long <- towns %>%
+  transmute(
+    performance,
+    `Town size`           = as.character(size_flag),
+    `Coastal status`      = case_when(
+      str_detect(coastal_detailed, "seaside")       ~ "Seaside town",
+      str_detect(coastal_detailed, "other coastal") ~ "Other coastal town",
+      str_detect(coastal_detailed, "non-coastal")   ~ "Non-coastal town"),
+    `Travel-to-work area` = ttwa_classification,
+    `Region`              = rgn11nm
+  ) %>%
+  pivot_longer(-performance, names_to = "characteristic", values_to = "category") %>%
+  filter(!is.na(category))
 
+rates <- rate_long %>%
+  group_by(characteristic, category) %>%
+  summarise(n = n(),
+            Underperform = mean(performance == "Underperformer"),
+            Overperform  = mean(performance == "Overperformer"),
+            .groups = "drop") %>%
+  mutate(label = paste0(category, " (", n, ")"),
+         characteristic = factor(characteristic,
+                                 levels = c("Town size", "Coastal status",
+                                            "Travel-to-work area", "Region")),
+         label = fct_reorder(label, Overperform - Underperform))
+
+overall_under <- mean(towns$performance == "Underperformer")
+overall_over  <- mean(towns$performance == "Overperformer")
+
+rates_plot <- rates %>%
+  pivot_longer(c(Underperform, Overperform), names_to = "outcome", values_to = "rate") %>%
+  mutate(x = ifelse(outcome == "Underperform", -rate, rate),
+         outcome = factor(outcome, levels = c("Underperform", "Overperform")))
+
+p3 <- ggplot(rates_plot, aes(x = x, y = label, fill = outcome)) +
+  geom_col(width = 0.7) +
+  geom_vline(xintercept = 0, colour = "grey30") +
+  geom_vline(xintercept = c(-overall_under, overall_over),
+             linetype = "dashed", colour = "grey40") +
+  geom_text(aes(label = percent(rate, accuracy = 1),
+                hjust = ifelse(outcome == "Underperform", 1.15, -0.15)),
+            size = 3.2) +
+  facet_grid(characteristic ~ ., scales = "free_y", space = "free_y", switch = "y") +
+  scale_x_continuous(labels = \(v) percent(abs(v), accuracy = 1),
+                     limits = c(-0.42, 0.42), breaks = seq(-0.4, 0.4, 0.1)) +
+  scale_fill_manual(values = c(Underperform = "#C0392B", Overperform = "#2471A3"),
+                    labels = c("% that underperform", "% that overperform"),
+                    name = NULL) +
+  labs(
+    title = "Which kinds of towns are most likely to beat, or fall short of, their income level?",
+    subtitle = paste0(
+      "For each type of town: the share that score well below (left) or well above (right) what their income level predicts.\n",
+      "Dashed lines = the average across all towns (about 15% each way). Number of towns in brackets."),
+    x = NULL, y = NULL
+  ) +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "top",
+        strip.placement = "outside",
+        strip.text.y.left = element_text(angle = 0, face = "bold", hjust = 1),
+        panel.grid.major.y = element_blank(),
+        panel.grid.minor = element_blank(),
+        plot.title.position = "plot")
+p3
 ```
 
 ## Discussion Figure 2
